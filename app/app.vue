@@ -9,7 +9,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   ...(!loggedIn.value
     ? [{ label: "Logi sisse", to: "/login" }]
     : [
-        { label: "Füüsilised kaardid", to: "/physical-cards" },
+        // { label: "Füüsilised kaardid", to: "/physical-cards" },
         { label: "Eksami registreerimine", to: "/exams/register" },
       ]),
 ]);
