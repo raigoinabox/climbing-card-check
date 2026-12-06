@@ -50,7 +50,7 @@ const userItems = [
 
       <template #right>
         <div class="hidden lg:block">
-          <UDropdownMenu v-if="loggedIn" :items="userItems">
+          <UDropdownMenu v-if="loggedIn" :items="userItems" :modal="false">
             <UButton color="neutral" variant="outline">{{ user.name }}</UButton>
           </UDropdownMenu>
         </div>
