@@ -10,7 +10,12 @@ const usersModel = SheetModel.fixed(
     name: z.string(),
     email: z.string(),
     password: z.string().optional(),
-    role: z.literal(["süsteemihaldaja", "haldaja", "instruktor"]),
+    role: z
+      .codec(z.string(), z.array(z.string()), {
+        decode: (value) => value.split(",").map((val) => val.trim()),
+        encode: (value) => value.join(),
+      })
+      .pipe(z.array(z.literal(["süsteemihaldaja", "haldaja", "instruktor"]))),
     hashedPassword: z.string().optional(),
     forgotPasswordAt: z.string().optional(),
   }),

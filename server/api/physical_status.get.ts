@@ -2,7 +2,7 @@ import type { CardClimberDto } from "~~/shared/types/api_types";
 import { findCardByClimber } from "../utils/physical_cards_db";
 import { z } from "zod";
 
-const querySchema = z.object({ id: z.string() });
+const querySchema = z.object({ id: z.string().trim() });
 
 export default defineEventHandler(async (event): Promise<CardClimberDto> => {
   const { id } = await getValidatedQuery(event, (params) =>

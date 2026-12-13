@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
       const exam = getNewExam(
         body,
         climber,
-        isExaminerNameAllowed(user.role) ? body.examinerName : user.email,
+        isExaminerNameAllowed(user.role) ? body.examinerName : user.name,
         user,
       );
       if (isPaidExamAllowed(user.role) && body.paid) {

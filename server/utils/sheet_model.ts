@@ -63,7 +63,7 @@ export class SheetModel<
         }
         const parsed = this.schema.safeParse(dto);
         if (!parsed.success) {
-          const message = `Error on row: ${index + 1} for table ${this.sheetName}`;
+          const message = `Halvad andmed tabelis: ${this.sheetName} reas: ${index + 1}`;
           console.error(message);
           sendErrorEmail(message, parsed.error);
           throw parsed.error;

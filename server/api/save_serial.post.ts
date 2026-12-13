@@ -5,8 +5,8 @@ import {
 import { z } from "zod";
 
 const serialCardSchema = z.object({
-  climberIdCode: z.string(),
-  serialCode: z.string(),
+  climberIdCode: z.string().trim().max(100),
+  serialCode: z.string().trim().max(100),
 });
 
 export default defineEventHandler(async (event) => {

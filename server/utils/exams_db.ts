@@ -4,7 +4,7 @@ import { formatDate } from "#shared/utils/climber_utils";
 import { getIsoNow } from "./date_utils";
 import { z } from "zod";
 import type { User } from "#auth-utils";
-import { isExaminerNameAllowed, type Role } from "#shared/utils/rights";
+import { isExaminerNameAllowed, type Roles } from "#shared/utils/rights";
 
 const examsModel = new SheetModel(
   "Andmebaas",
@@ -122,11 +122,15 @@ export async function removePayment(uuid: string) {
   return exam;
 }
 
-export async function getExams(examinerName: string, role: Role) {
+export async function getAllExams() {
+  return examsModel.fetchData();
+}
+
+export async function getExams(examinerName: string, role: Roles) {
   if (isExaminerNameAllowed(role)) {
-    return examsModel.fetchData();
+    return getAllExams();
   } else {
-    return (await examsModel.fetchData()).filter(
+    return (await getAllExams()).filter(
       (exam) => exam.examiner == examinerName,
     );
   }

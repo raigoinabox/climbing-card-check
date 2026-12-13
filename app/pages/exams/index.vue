@@ -1,10 +1,16 @@
 <script setup lang="ts">
 import type { TableColumn } from "@nuxt/ui";
 import { ExamRowButton, UBadge } from "#components";
+import { isExaminerNameAllowed, isInstructor } from "#shared/utils/rights";
 
 definePageMeta({ middleware: "login" });
 
-const { data } = await useFetch("/api/exams/exams");
+const userExamsOnly = ref(false);
+const { data } = await useFetch("/api/exams/exams", {
+  query: { userExamsOnly: userExamsOnly },
+});
+
+const { user } = useUserSession();
 
 type DataItem = typeof data extends Ref<(infer R)[] | undefined> ? R : never;
 
@@ -38,7 +44,7 @@ const columns: TableColumn<DataItem>[] = [
 </script>
 
 <template>
-  <RonLayout form-width="55em">
+  <RonLayout form-width="60em">
     <UButton
       to="exams/register"
       size="sm"
@@ -53,23 +59,30 @@ const columns: TableColumn<DataItem>[] = [
       Vajadusel saab ronijale uuesti saata info Ronimisliidu tasu maksmise
       kohta.
     </p>
-    <div v-for="row in data" :key="row.uuid" class="mobileTable lg:hidden">
-      <p class="mobileTableLabel">Eksami kuupäev</p>
-      <p>{{ row.examDate }}</p>
-      <p class="mobileTableLabel">Nimi</p>
-      <p>{{ row.name }}</p>
-      <p class="mobileTableLabel">Email</p>
-      <p>{{ row.email }}</p>
-      <p class="mobileTableLabel">Seis</p>
-      <p><component :is="getStatusNode(row.status)" /></p>
-      <div
-        v-if="row.status == 'inactive' && row.uuid != null"
-        style="padding-top: 0.5em"
-      >
-        <ExamRowButton :uuid="row.uuid" />
+    <div>
+      <UCheckbox
+        v-if="isExaminerNameAllowed(user.role) && isInstructor(user.role)"
+        v-model="userExamsOnly"
+        label="Näita ainult minu poolt läbi viidud eksameid"
+      />
+      <div v-for="row in data" :key="row.uuid" class="mobileTable lg:hidden">
+        <p class="mobileTableLabel">Eksami kuupäev</p>
+        <p>{{ row.examDate }}</p>
+        <p class="mobileTableLabel">Nimi</p>
+        <p>{{ row.name }}</p>
+        <p class="mobileTableLabel">Email</p>
+        <p>{{ row.email }}</p>
+        <p class="mobileTableLabel">Seis</p>
+        <p><component :is="getStatusNode(row.status)" /></p>
+        <div
+          v-if="row.status == 'inactive' && row.uuid != null"
+          style="padding-top: 0.5em"
+        >
+          <ExamRowButton :uuid="row.uuid" />
+        </div>
       </div>
+      <UTable class="hidden lg:block" :data="data" :columns="columns" />
     </div>
-    <UTable class="hidden lg:block" :data="data" :columns="columns" />
   </RonLayout>
 </template>
 

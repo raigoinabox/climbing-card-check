@@ -5,7 +5,11 @@ import type { AccordionItem } from "@nuxt/ui";
 import ClimberFormBody from "~/components/ClimberFormBody.vue";
 import type { ExamDto, ExamClimberDto } from "#shared/types/api_types";
 import { formatDate } from "#shared/utils/climber_utils";
-import { isExaminerNameAllowed, isPaidExamAllowed } from "#shared/utils/rights";
+import {
+  isExaminerNameAllowed,
+  isPaidExamAllowed,
+  isInstructor,
+} from "#shared/utils/rights";
 import { useMutation } from "~/composables/useMutation";
 import ExamTypeSelect from "~/components/ExamTypeSelect.vue";
 
@@ -19,7 +23,7 @@ function createClimber() {
 
 const examForm = ref({
   paid: false,
-  examinerName: "",
+  examinerName: isInstructor(user.value.role) ? user.value.name : "",
   examDate: formatDate(new Date()),
   examType: "roheline",
   climbers: [createClimber()],

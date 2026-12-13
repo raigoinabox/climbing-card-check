@@ -119,7 +119,6 @@ const goBack = () => {
   box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.15);
   border-radius: 24px;
   flex-direction: column;
-  align-items: center;
   padding: 48px;
   gap: 32px;
 }
