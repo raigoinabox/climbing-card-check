@@ -23,11 +23,14 @@ export function sendRegistrationEmail(
   uuid: string,
   cardType: "roheline" | "punane",
 ) {
-  let typeDescription;
+  let estTypeDescription;
+  let engTypeDescription;
   if (cardType == "roheline") {
-    typeDescription = "rohelise";
+    estTypeDescription = "rohelise";
+    engTypeDescription = "green";
   } else if (cardType == "punane") {
-    typeDescription = "punase";
+    estTypeDescription = "punase";
+    engTypeDescription = "red";
   } else {
     const exhaustivenessCheck: never = cardType;
     console.log("Never hit", exhaustivenessCheck);
@@ -40,11 +43,11 @@ export function sendRegistrationEmail(
     "Teid lisati Ronimisliidu julgestajakaartide registrisse",
     `Tere!
 
-Teie instruktor on kinnitanud, et olete edukalt läbinud ${typeDescription} kaardi
+Teie instruktor on kinnitanud, et olete edukalt läbinud ${estTypeDescription} kaardi
 eksami. Selleks, et saaksime teid registrisse kanda, on tarvis vajutada järgmist
 [linki](${registrationUrl}) ja
 
-1. lugeda läbi andmekaitse tingimused ning anda nõusoleku andmete töötluseks
+1. lugeda läbi andmekaitse tingimused ning anda nõusolek andmete töötluseks
 2. lugeda läbi omavastutusdeklaratsioon ning kinnitada sellega nõustumist
 3. maksta Ronimisliidule registreerimistasu ${REGISTRATION_FEE}€.
 
@@ -52,7 +55,26 @@ Kui see kõik on tehtud, siis on teie registreerimine lõpuni viidud ja teil on
 kehtiv kaart.
 
 Tänades,  
-Ronimisliidu meeskond`,
+Ronimisliidu meeskond
+
+----------------------
+
+Hello!
+
+Your examiner has confirmed that you have successfully completed the
+${engTypeDescription} card exam. To be entered in the register, please click
+the following [link](${registrationUrl}) and
+
+1. read through the privacy policy and give your consent for the processing of
+    your data
+2. read through the liability waiver and confirm your acceptance
+3. pay the registration fee of ${REGISTRATION_FEE}€ to Ronimisliit.
+
+When all that is done, then your registration has been completed and you have an
+active belay card.
+
+Yours,  
+Estonian Climbing Association`,
   );
 }
 
